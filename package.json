@@ -1,0 +1,96 @@
+{
+  "name": "react-native-mt-bridge",
+  "version": "1.0.0",
+  "description": "Production-ready multithreading bridge for React Native with TurboModule support. Execute heavy tasks on native background threads for Android TV and iOS/Apple TV.",
+  "main": "lib/commonjs/index",
+  "module": "lib/module/index",
+  "types": "lib/typescript/index.d.ts",
+  "react-native": "src/index",
+  "source": "src/index",
+  "files": [
+    "src",
+    "lib",
+    "android",
+    "ios",
+    "cpp",
+    "react-native-mt-bridge.podspec",
+    "!lib/typescript/example",
+    "!android/build",
+    "!ios/build",
+    "!**/__tests__",
+    "!**/__fixtures__",
+    "!**/__mocks__"
+  ],
+  "scripts": {
+    "typescript": "tsc --noEmit",
+    "lint": "eslint \"**/*.{js,ts,tsx}\"",
+    "prepare": "bob build",
+    "release": "release-it",
+    "example": "yarn --cwd example",
+    "pods": "cd example && pod-install --quiet",
+    "bootstrap": "yarn example && yarn && yarn pods"
+  },
+  "keywords": [
+    "react-native",
+    "ios",
+    "android",
+    "multithreading",
+    "turbomodule",
+    "jsi",
+    "android-tv",
+    "apple-tv",
+    "tvos",
+    "background-thread",
+    "thread-pool",
+    "performance"
+  ],
+  "repository": "https://github.com/yourusername/react-native-mt-bridge",
+  "author": "Your Name <your.email@example.com>",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/yourusername/react-native-mt-bridge/issues"
+  },
+  "homepage": "https://github.com/yourusername/react-native-mt-bridge#readme",
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/"
+  },
+  "devDependencies": {
+    "@react-native-community/eslint-config": "^3.2.0",
+    "@types/react": "^18.2.44",
+    "@types/react-native": "^0.72.8",
+    "eslint": "^8.51.0",
+    "prettier": "^3.0.3",
+    "react": "18.2.0",
+    "react-native": "0.72.10",
+    "react-native-builder-bob": "^0.23.2",
+    "release-it": "^16.2.1",
+    "typescript": "^5.2.2"
+  },
+  "peerDependencies": {
+    "react": "*",
+    "react-native": "*"
+  },
+  "react-native-builder-bob": {
+    "source": "src",
+    "output": "lib",
+    "targets": [
+      "commonjs",
+      "module",
+      [
+        "typescript",
+        {
+          "project": "tsconfig.json"
+        }
+      ]
+    ]
+  },
+  "codegenConfig": {
+    "name": "RNMTBridgeSpec",
+    "type": "modules",
+    "jsSrcsDir": "src",
+    "android": {
+      "javaPackageName": "com.mtbridge"
+    }
+  }
+}
+

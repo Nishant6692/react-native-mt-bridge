@@ -1,0 +1,33 @@
+# Development
+example/
+.github/
+*.test.ts
+*.test.js
+__tests__/
+__mocks__/
+
+# Build artifacts
+.gradle/
+build/
+*.xcworkspace
+!default.xcworkspace
+xcuserdata/
+
+# IDE
+.idea/
+.vscode/
+
+# Misc
+.DS_Store
+node_modules/
+coverage/
+.env
+
+# Documentation drafts
+docs/
+*.draft.md
+
+# CI/CD
+.circleci/
+.travis.yml
+
